@@ -1,0 +1,232 @@
+# For more information, see the Configuration Guide:
+# https://www.librechat.ai/docs/configuration/librechat_yaml
+
+# Configuration version (required)
+version: 1.3.6
+
+# Cache settings: Set to true to enable caching
+cache: true
+
+# File storage configuration
+# Single strategy for all file types (legacy format, still supported)
+# fileStrategy: "s3"
+
+# Granular file storage strategies (new format - recommended)
+# Allows different storage strategies for different file types
+# fileStrategy:
+#   avatar: "s3"        # Storage for user/agent avatar images
+#   image: "firebase"   # Storage for uploaded images in chats
+#   document: "local"   # Storage for document uploads (PDFs, text files, etc.)
+
+# Available strategies: "local", "s3", "firebase"
+# If not specified, defaults to "local" for all file types
+# You can mix and match strategies based on your needs:
+# - Use S3 for avatars for fast global access
+# - Use Firebase for images with automatic optimization
+# - Use local storage for documents for privacy/compliance
+
+# Custom interface configuration
+interface:
+  # customWelcome: 'Welcome to LibreChat! Enjoy your experience.'
+  # Enable/disable file search as a chatarea selection (default: true)
+  # Note: This setting does not disable the Agents File Search Capability.
+  # To disable the Agents Capability, see the Agents Endpoint configuration instead.
+  fileSearch: true
+  userProvide: false
+  # Privacy policy settings
+  privacyPolicy:
+    externalUrl: 'https://protecciondedatos.uc.cl/politicas/'
+    openNewTab: true
+  endpointsMenu: true
+  modelSelect: true
+  parameters: true
+  sidePanel: true
+  presets: true
+  # prompts:
+  #  use: true
+  #  create: true
+  #  share: false
+  #  public: false
+  bookmarks: true
+  multiConvo: true
+  agents: true
+  #  use: true
+  #  create: true
+  #  share: false
+  #  public: false
+  peoplePicker:
+    users: true
+    groups: true
+    roles: true
+  marketplace:
+    use: false
+  fileCitations: true
+  # Remote Agents configuration
+  # Controls user permissions for remote agents with external API support
+  # remoteAgents:
+  #   use: false
+  #   create: false
+  #   share: false
+  #   public: false
+  # MCP Servers configuration example
+  # mcpServers:
+    # Controls user permissions for MCP (Model Context Protocol) server management
+    # - use: Allow users to use configured MCP servers
+    # - create: Allow users to create and manage new MCP servers
+    # - share: Allow users to share MCP servers with other users
+    # - public: Allow users to share MCP servers publicly (with everyone)
+     
+    # Creation / edit MCP server config Dialog config example
+    # trustCheckbox:
+    #   label:
+    #     en: 'I understand and I want to continue'
+    #     de: 'Ich verstehe und möchte fortfahren'
+    #     de-DE: 'Ich verstehe und möchte fortfahren' # You can narrow translation to regions like (de-DE or de-CH)
+    #   subLabel:
+    #     en: |
+    #       Librechat hasn't reviewed this MCP server. Attackers may attempt to steal your data or trick the model into taking unintended actions, including destroying data. <a href="https://google.de" target="_blank"><strong>Learn more.</strong></a>
+    #     de: |
+    #       LibreChat hat diesen MCP-Server nicht überprüft. Angreifer könnten versuchen, Ihre Daten zu stehlen oder das Modell zu unbeabsichtigten Aktionen zu verleiten, einschließlich der Zerstörung von Daten. <a href="https://google.de" target="_blank"><strong>Mehr erfahren.</strong></a>
+
+  # Temporary chat retention period in hours (default: 720, min: 1, max: 8760)
+  # temporaryChatRetention: 1
+
+# Example Cloudflare turnstile (optional)
+#turnstile:
+#  siteKey: "your-site-key-here"
+#  options:
+#    language: "auto"    # "auto" or an ISO 639-1 language code (e.g. en)
+#    size: "normal"      # Options: "normal", "compact", "flexible", or "invisible"
+
+# Example Registration Object Structure (optional)
+registration:
+  socialLogins: ['github', 'google', 'discord', 'openid', 'facebook', 'apple', 'saml']
+actions:
+  allowedDomains:
+    - 'swapi.dev'
+    - 'librechat.ai'
+    - 'google.com'
+    # - 'http://10.225.26.25:7894'  # Internal IP with protocol/port (uncomment if needed)
+memory:
+  disabled: false
+  personalize: true
+  tokenLimit: 2000
+  messageWindowSize: 5
+  validKeys:
+    - "preferencias"
+    - "contexto"
+    - "area_academica"
+    - "nivel_ensenanza"
+  agent:
+    provider: "azureOpenAI"
+    model: "gpt-5-mini"
+    instructions: |
+      Almacena información solo en las categorías definidas en validKeys.
+      Para preferencias: guarda preferencias explícitas sobre estilo de comunicación o formato de respuesta.
+      Para contexto: guarda hechos importantes mencionados en la conversación.
+      Para area_academica: guarda el área de enseñanza o investigación del usuario.
+      Para nivel_ensenanza: guarda el nivel en que imparte clases (pregrado, postgrado, etc.).
+      Elimina información desactualizada o corregida de inmediato.
+    model_parameters:
+      temperature: 0.1
+      max_tokens: 500 
+
+# Definition of custom endpoints
+endpoints:
+  azureOpenAI:
+    titleConvo: true
+    titleModel: "gpt-5.4"
+    summarize: true
+    summaryModel: "gpt-5-mini" 
+    groups:
+      - group: "Azure OpenAI"
+        apiKey: "${AZUREOPENAI_API_KEY}"
+        instanceName: "aif-iaplayground-test"
+        version: "2025-04-01-preview" 
+        models:   
+         gpt-5.4:
+           deploymentName: "gpt-5.4"
+         gpt-5:
+           deploymentName: "gpt-5"
+         gpt-5-mini:
+           deploymentName: "gpt-5-mini"
+         gpt-5-nano:
+           deploymentName: "gpt-5-nano"
+         o3:
+           deploymentName: "o3"
+         o4-mini:
+           deploymentName: "o4-mini"
+         o3-mini:
+           deploymentName: "o3-mini"
+  google:
+    titleConvo: true
+    titleModel: "gemini-2.5-flash"
+    models:
+      default:
+        - "gemini-2.5-pro"
+        - "gemini-2.5-flash"
+        - "gemini-2.5-flash-lite"
+        - "gemini-3-pro-preview"
+        - "gemini-3-flash-preview"
+        - "gemini-3.1-pro-preview"
+        - "gemini-3.1-flash-lite-preview"
+      fetch: false
+  custom:
+    - name: "xai"
+      apiKey: "${xAI_API_KEY}"
+      baseURL: "https://aif-iaplayground-test.openai.azure.com/openai/v1"
+      models:
+        default:
+          - "grok-4-1-fast-reasoning"
+          - "grok-4-1-fast-non-reasoning"
+          - "grok-4"
+          - "grok-4-fast-reasoning"
+        fetch: false
+      titleConvo: true
+      titleModel: "grok-4-1-fast-reasoning"
+      modelDisplayLabel: "xAI"
+ 
+    - name: "deepseek"
+      apiKey: "${DEEPSEEK_API_KEY}"
+      baseURL: "https://aif-iaplayground-test.openai.azure.com/openai/v1"
+      models:
+        default:
+          - "DeepSeek-V3.2"
+          - "DeepSeek-V3.2-Speciale"
+          - "DeepSeek-R1"
+          - "DeepSeek-R1-0528"
+        fetch: false
+      titleConvo: true
+      titleModel: "DeepSeek-V3.2"
+      modelDisplayLabel: "DeepSeek"
+     
+    - name: "mistral"
+      apiKey: "${MISTRAL_API_KEY}"
+      baseURL: "https://aif-iaplayground-test.openai.azure.com/openai/v1"
+      models:
+        default:
+          - "Mistral-Large-3"
+          - "mistral-medium-2505"
+          - "mistral-small-2503"
+          - "Codestral-2501"
+        fetch: false
+      titleConvo: true
+      titleModel: "Mistral-Large-3"
+      modelDisplayLabel: "Mistral"
+      dropParams:
+        - "user"
+        - "frequency_penalty"
+        - "presence_penalty"
+ 
+    - name: "meta"
+      apiKey: "${META_API_KEY}"
+      baseURL: "https://aif-iaplayground-test.openai.azure.com/openai/v1"
+      models:
+        default:
+          - "Llama-4-Maverick-17B-128E-Instruct-FP8"
+          - "Llama-4-Scout-17B-16E-Instruct"
+          - "Llama-3.3-70B-Instruct"
+        fetch: false
+      titleConvo: true
+      titleModel: "Llama-4-Maverick-17B-128E-Instruct-FP8"
+      modelDisplayLabel: "Meta"
